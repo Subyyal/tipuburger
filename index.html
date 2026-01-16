@@ -313,8 +313,16 @@
 
         let itemsText = cart.map(i => `- ${i.name} (Rs. ${i.price})`).join('%0A');
         let total = cart.reduce((s, i) => s + i.price, 0) + 100;
-        const msg = `*NEW ORDER - TIPU BURGER*%0A%0A*Name:* ${name}%0A*Address:* ${address}%0A%0A*Items:*%0A${itemsText}%0A%0A*Delivery:* Rs. 100%0A*TOTAL:* Rs. ${total}`;
-        window.open(`https://wa.me/923092245810?text=${msg}`, '_blank');
+       // Map the items but ensure there's no trailing special characters that trigger URL parsing
+let itemsText = cart.map(i => `• ${i.name} - Rs. ${i.price}`).join('%0A');
+
+// Added a space after "Items:" and used double newlines for clearer separation
+const msg = `*NEW ORDER - TIPU BURGER*%0A%0A` +
+            `*Name:* ${name}%0A` +
+            `*Address:* ${address}%0A%0A` +
+            `*Order Details:*%0A${itemsText}%0A%0A` + // Changed "Items" to "Order Details" to prevent .ms bug
+            `*Delivery Fee:* Rs. 100%0A` +
+            `*TOTAL BILL:* Rs. ${total}`;
     }
 </script>
 
