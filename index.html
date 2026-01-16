@@ -294,9 +294,12 @@
         const list = document.getElementById('cart-items-display');
         list.innerHTML = "";
         let total = 0;
-        cart.forEach(i => {
+        cart.forEach((i, index) => {
             total += i.price;
-            list.innerHTML += `<div class="flex justify-between"><span>${i.name}</span><span>Rs. ${i.price}</span></div>`;
+            list.innerHTML += `<div class="flex justify-between items-center py-1">
+                <span>${i.name}</span>
+                <span class="font-bold">Rs. ${i.price}</span>
+            </div>`;
         });
         document.getElementById('grand-total').innerText = `Rs. ${total + 100}`;
         document.getElementById('order-modal').style.display = 'flex';
@@ -311,18 +314,18 @@
         const address = document.getElementById('user-address').value;
         if(!name || !address) return alert("Please fill Name and Address");
 
-        let itemsText = cart.map(i => `- ${i.name} (Rs. ${i.price})`).join('%0A');
-        let total = cart.reduce((s, i) => s + i.price, 0) + 100;
-       // Map the items but ensure there's no trailing special characters that trigger URL parsing
-let itemsText = cart.map(i => `• ${i.name} - Rs. ${i.price}`).join('%0A');
+        const subtotal = cart.reduce((s, i) => s + i.price, 0);
+        const total = subtotal + 100;
+        const itemsText = cart.map(i => `• ${i.name} - Rs. ${i.price}`).join('%0A');
 
-// Added a space after "Items:" and used double newlines for clearer separation
-const msg = `*NEW ORDER - TIPU BURGER*%0A%0A` +
-            `*Name:* ${name}%0A` +
-            `*Address:* ${address}%0A%0A` +
-            `*Order Details:*%0A${itemsText}%0A%0A` + // Changed "Items" to "Order Details" to prevent .ms bug
-            `*Delivery Fee:* Rs. 100%0A` +
-            `*TOTAL BILL:* Rs. ${total}`;
+        const msg = `*NEW ORDER - TIPU BURGER*%0A%0A` +
+                    `*Name:* ${name}%0A` +
+                    `*Address:* ${address}%0A%0A` +
+                    `*Order Details:*%0A${itemsText}%0A%0A` +
+                    `*Delivery Fee:* Rs. 100%0A` +
+                    `*TOTAL BILL:* Rs. ${total}`;
+
+        window.open(`https://wa.me/923092245810?text=${msg}`, '_blank');
     }
 </script>
 
