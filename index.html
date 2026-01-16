@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tipu Burger – Quality Desi Fast Food</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Nastaliq+Urdu&family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root { --brand-orange:#ff6b00; --brand-green:#22c55e; --deep-bg:#0d0d0d; }
+
+        body {
+            font-family:'Poppins',sans-serif;
+            background:var(--deep-bg);
+            color:white;
+            scroll-behavior: smooth;
+            text-align: center; /* Force center alignment for all prose */
+        }
+
+        .heading-font { font-family:'Bebas Neue',cursive; letter-spacing:1px; }
+        .urdu { font-family:'Noto Nastaliq Urdu',serif; line-height:2.2; }
+
+        .orange-card {
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            border: 1px solid #222;
+            transition: .3s;
+        }
+        .orange-card:hover {
+            border-color: var(--brand-orange);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.1);
+        }
+
+        /* FIXED CENTERED DELIVERY POP */
+        .delivery-pills {
+            position: fixed;
+            bottom: 20px;
+            left: 50% !important;
+            right: auto !important;
+            transform: translateX(-50%) !important;
+            background: var(--brand-green);
+            padding: 12px 24px;
+            border-radius: 50px;
+            z-index: 1000;
+            width: 90%;
+            max-width: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin: 0 auto;
+        }
+
+        .custom-input {
+            background: #151515;
+            border: 1px solid #333;
+            padding: 12px;
+            border-radius: 10px;
+            width: 100%;
+            color: white;
+            outline: none;
+            text-align: center;
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: var(--brand-orange); border-radius: 10px; }
+    </style>
+</head>
+
+<body>
+
+<div class="delivery-pills animate-bounce">
+    <i class="fas fa-map-marker-alt" style="color: white;"></i>
+    <span>Paragon & Green City — Rs. 100 Delivery</span>
+</div>
+
+<header class="sticky top-0 z-50 bg-black/90 backdrop-blur border-b border-orange-900/30 p-4">
+    <div class="container mx-auto flex justify-between items-center">
+        <div class="flex-1 text-center">
+            <h1 class="text-3xl heading-font text-orange-500">TIPU <span class="text-white">BURGER</span></h1>
+            <p class="urdu text-[10px] text-orange-300">ذائقہ جو یاد رہ جائے</p>
+        </div>
+        <button onclick="toggleCart()" class="relative text-2xl text-orange-500">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count" class="absolute -top-1 -right-1 bg-white text-orange-600 w-5 h-5 rounded-full text-[10px] flex items-center justify-center font-bold border border-orange-600">0</span>
+        </button>
+    </div>
+</header>
+
+<section class="relative h-[55vh] flex flex-col items-center justify-center px-6 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?q=80&w=2000" class="absolute inset-0 w-full h-full object-cover opacity-25">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative z-10 max-w-3xl flex flex-col items-center">
+        <h2 class="text-5xl md:text-6xl heading-font text-orange-500">Premium Desi Burgers<br><span class="text-white text-4xl">Made Fresh Daily</span></h2>
+        <p class="mt-4 text-zinc-300 text-sm italic">Authentic Taste. Hygienic Prep. Fast Delivery.</p>
+        <p class="urdu mt-3 text-orange-200 text-sm">تازہ، معیاری اور ذائقہ دار فاسٹ فوڈ</p>
+        <a href="#menu" class="inline-block mt-8 bg-orange-600 px-8 py-3 rounded-full font-semibold hover:bg-orange-700 transition">View Menu</a>
+    </div>
+</section>
+
+<section class="py-14 bg-zinc-900/40 border-b border-zinc-800">
+    <h3 class="text-3xl heading-font text-orange-500 mb-10">How to Order <span class="urdu block text-xl mt-2">آرڈر کیسے کریں</span></h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 px-4 max-w-5xl mx-auto">
+        <div class="flex flex-col items-center">
+            <div class="w-14 h-14 rounded-full bg-orange-600/20 text-orange-500 flex items-center justify-center text-xl font-bold border border-orange-600 mb-4">1</div>
+            <p class="font-semibold text-sm">Select Items</p>
+            <p class="urdu text-xs text-orange-300 mt-2 text-zinc-500">مینو سے آئٹمز منتخب کریں</p>
+        </div>
+        <div class="flex flex-col items-center">
+            <div class="w-14 h-14 rounded-full bg-orange-600/20 text-orange-500 flex items-center justify-center text-xl font-bold border border-orange-600 mb-4">2</div>
+            <p class="font-semibold text-sm">Enter Details</p>
+            <p class="urdu text-xs text-orange-300 mt-2 text-zinc-500">نام اور پتہ درج کریں</p>
+        </div>
+        <div class="flex flex-col items-center">
+            <div class="w-14 h-14 rounded-full bg-orange-600/20 text-orange-500 flex items-center justify-center text-xl font-bold border border-orange-600 mb-4">3</div>
+            <p class="font-semibold text-sm">Confirm on WhatsApp</p>
+            <p class="urdu text-xs text-orange-300 mt-2 text-zinc-500">واٹس ایپ پر کنفرم کریں</p>
+        </div>
+    </div>
+</section>
+
+<main id="menu" class="container mx-auto py-16 px-4 flex flex-col items-center">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 w-full max-w-5xl">
+        <div class="flex flex-col items-center">
+            <h4 class="text-2xl font-bold text-orange-500 mb-6 border-l-4 border-orange-600 pl-3">BURGERS <span class="urdu text-sm ml-2">برگر</span></h4>
+            <div class="space-y-4 w-full">
+                <div class="orange-card p-4 rounded-xl flex justify-between items-center text-left">
+                    <div><h5 class="font-bold text-sm">Shami Burger</h5><p class="urdu text-[10px] text-orange-400">شامی برگر</p><p class="text-xs font-bold mt-1">Rs. 150</p></div>
+                    <button onclick="addToCart('Shami Burger',150)" class="bg-orange-600/10 border border-orange-600 text-orange-500 w-10 h-10 rounded-lg"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="orange-card p-4 rounded-xl flex justify-between items-center text-left">
+                    <div><h5 class="font-bold text-sm">Double Anda</h5><p class="urdu text-[10px] text-orange-400">ڈبل انڈہ</p><p class="text-xs font-bold mt-1">Rs. 200</p></div>
+                    <button onclick="addToCart('Double Anda',200)" class="bg-orange-600/10 border border-orange-600 text-orange-500 w-10 h-10 rounded-lg"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="orange-card p-4 rounded-xl flex justify-between items-center text-left">
+                    <div><h5 class="font-bold text-sm">Double Anda Double Shami</h5><p class="urdu text-[10px] text-orange-400">ڈبل انڈہ ڈبل شامی</p><p class="text-xs font-bold mt-1">Rs. 250</p></div>
+                    <button onclick="addToCart('Double Anda Double Shami',250)" class="bg-orange-600/10 border border-orange-600 text-orange-500 w-10 h-10 rounded-lg"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="orange-card p-4 rounded-xl flex justify-between items-center text-left">
+                    <div><h5 class="font-bold text-sm">Chicken Burger</h5><p class="urdu text-[10px] text-orange-400">چکن برگر</p><p class="text-xs font-bold mt-1">Rs. 280</p></div>
+                    <button onclick="addToCart('Chicken Burger',280)" class="bg-orange-600/10 border border-orange-600 text-orange-500 w-10 h-10 rounded-lg"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="orange-card p-4 rounded-xl flex justify-between items-center text-left">
+                    <div><h5 class="font-bold text-sm">Double Chicken Burger</h5><p class="urdu text-[10px] text-orange-400">ڈبل چکن برگر</p><p class="text-xs font-bold mt-1">Rs. 350</p></div>
+                    <button onclick="addToCart('Double Chicken Burger',350)" class="bg-orange-600/10 border border-orange-600 text-orange-500 w-10 h-10 rounded-lg"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-center">
+            <h4 class="text-2xl font-bold text-orange-500 mb-6 border-l-4 border-orange-600 pl-3">ZINGER <span class="urdu text-sm ml-2">زنگر</span></h4>
+            <div class="space-y-4 w-full">
+                <div class="orange-card p-4 rounded-xl flex justify-between items-center text-left">
+                    <div><h5 class="font-bold text-sm">Zinger Burger</h5><p class="urdu text-[10px] text-orange-400">زنگر برگر</p><p class="text-xs font-bold mt-1">Rs. 370</p></div>
+                    <button onclick="addToCart('Zinger Burger',370)" class="bg-orange-600/10 border border-orange-600 text-orange-500 w-10 h-10 rounded-lg"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="orange-card p-4 rounded-xl flex justify-between items-center text-left">
+                    <div><h5 class="font-bold text-sm">Double Patty Zinger</h5><p class="urdu text-[10px] text-orange-400">ڈبل پیٹی زنگر</p><p class="text-xs font-bold mt-1">Rs. 600</p></div>
+                    <button onclick="addToCart('Double Patty Zinger',600)" class="bg-orange-600/10 border border-orange-600 text-orange-500 w-10 h-10 rounded-lg"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="orange-card p-4 rounded-xl flex justify-between items-center text-left">
+                    <div><h5 class="font-bold text-sm">Zinger Cheese Burger</h5><p class="urdu text-[10px] text-orange-400">زنگر چیز</p><p class="text-xs font-bold mt-1">Rs. 430</p></div>
+                    <button onclick="addToCart('Zinger Cheese Burger',430)" class="bg-orange-600/10 border border-orange-600 text-orange-500 w-10 h-10 rounded-lg"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="orange-card p-4 rounded-xl flex justify-between items-center text-left">
+                    <div><h5 class="font-bold text-sm">Zinger Platter</h5><p class="urdu text-[10px] text-orange-400">زنگر پلیٹر</p><p class="text-xs font-bold mt-1">Rs. 550</p></div>
+                    <button onclick="addToCart('Zinger Platter',550)" class="bg-orange-600/10 border border-orange-600 text-orange-500 w-10 h-10 rounded-lg"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-center">
+            <h4 class="text-2xl font-bold text-orange-500 mb-6 border-l-4 border-orange-600 pl-3">SHAWARMA <span class="urdu text-sm ml-2">شوارما</span></h4>
+            <div class="space-y-4 w-full">
+                <div class="orange-card p-4 rounded-xl flex justify-between items-center text-left">
+                    <div><h5 class="font-bold text-sm">Chicken Shawarma</h5><p class="urdu text-[10px] text-orange-400">چکن شوارما</p><p class="text-xs font-bold mt-1">Rs. 230</p></div>
+                    <button onclick="addToCart('Chicken Shawarma',230)" class="bg-orange-600/10 border border-orange-600 text-orange-500 w-10 h-10 rounded-lg"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="orange-card p-4 rounded-xl flex justify-between items-center text-left">
+                    <div><h5 class="font-bold text-sm">Zinger Shawarma</h5><p class="urdu text-[10px] text-orange-400">زنگر شوارما</p><p class="text-xs font-bold mt-1">Rs. 330</p></div>
+                    <button onclick="addToCart('Zinger Shawarma',330)" class="bg-orange-600/10 border border-orange-600 text-orange-500 w-10 h-10 rounded-lg"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="orange-card p-4 rounded-xl flex justify-between items-center text-left">
+                    <div><h5 class="font-bold text-sm">Special Shawarma</h5><p class="urdu text-[10px] text-orange-400">سپیشل شوارما</p><p class="text-xs font-bold mt-1">Rs. 350</p></div>
+                    <button onclick="addToCart('Special Shawarma',350)" class="bg-orange-600/10 border border-orange-600 text-orange-500 w-10 h-10 rounded-lg"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="orange-card p-4 rounded-xl flex justify-between items-center text-left">
+                    <div><h5 class="font-bold text-sm">Open Shawarma</h5><p class="urdu text-[10px] text-orange-400">اوپن شوارما</p><p class="text-xs font-bold mt-1">Rs. 320</p></div>
+                    <button onclick="addToCart('Open Shawarma',320)" class="bg-orange-600/10 border border-orange-600 text-orange-500 w-10 h-10 rounded-lg"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-center">
+            <h4 class="text-2xl font-bold text-orange-500 mb-6 border-l-4 border-orange-600 pl-3">FRIES <span class="urdu text-sm ml-2">چپس</span></h4>
+            <div class="space-y-4 w-full">
+                <div class="orange-card p-4 rounded-xl flex justify-between items-center text-left">
+                    <div><h5 class="font-bold text-sm">Half Fries</h5><p class="urdu text-[10px] text-orange-400">ہاف چپس</p><p class="text-xs font-bold mt-1">Rs. 100</p></div>
+                    <button onclick="addToCart('Half Fries',100)" class="bg-orange-600/10 border border-orange-600 text-orange-500 w-10 h-10 rounded-lg"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="orange-card p-4 rounded-xl flex justify-between items-center text-left">
+                    <div><h5 class="font-bold text-sm">Full Fries</h5><p class="urdu text-[10px] text-orange-400">فل چپس</p><p class="text-xs font-bold mt-1">Rs. 200</p></div>
+                    <button onclick="addToCart('Full Fries',200)" class="bg-orange-600/10 border border-orange-600 text-orange-500 w-10 h-10 rounded-lg"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="orange-card p-4 rounded-xl flex justify-between items-center text-left">
+                    <div><h5 class="font-bold text-sm">Half Loaded Fries</h5><p class="urdu text-[10px] text-orange-400">ہاف لوڈڈ چپس</p><p class="text-xs font-bold mt-1">Rs. 200</p></div>
+                    <button onclick="addToCart('Half Loaded Fries',200)" class="bg-orange-600/10 border border-orange-600 text-orange-500 w-10 h-10 rounded-lg"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="orange-card p-4 rounded-xl flex justify-between items-center text-left">
+                    <div><h5 class="font-bold text-sm">Full Loaded Fries</h5><p class="urdu text-[10px] text-orange-400">فل لوڈڈ چپس</p><p class="text-xs font-bold mt-1">Rs. 400</p></div>
+                    <button onclick="addToCart('Full Loaded Fries',400)" class="bg-orange-600/10 border border-orange-600 text-orange-500 w-10 h-10 rounded-lg"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<section class="py-16 bg-black border-y border-zinc-800 flex flex-col items-center">
+    <div class="container mx-auto flex flex-col items-center">
+        <h3 class="text-3xl heading-font text-orange-500 mb-12 italic">Happy Customers</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 px-4">
+            <div class="bg-zinc-900/50 p-6 rounded-2xl border-t-2 border-orange-600 flex flex-col items-center">
+                <div class="text-orange-500 mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="text-sm italic text-zinc-300">"The Zinger Burger is so crispy and fresh. Definitely the best in Paragon area."</p>
+                <p class="mt-4 font-bold text-xs">— Hammad Ali</p>
+            </div>
+            <div class="bg-zinc-900/50 p-6 rounded-2xl border-t-2 border-orange-600 flex flex-col items-center">
+                <div class="text-orange-500 mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="text-sm italic text-zinc-300">"Amazing quality and very hygienic. Highly recommended!"</p>
+                <p class="mt-4 font-bold text-xs">— Sarah Khan</p>
+            </div>
+            <div class="bg-zinc-900/50 p-6 rounded-2xl border-t-2 border-orange-600 flex flex-col items-center">
+                <div class="text-orange-500 mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="text-sm italic text-zinc-300">"The shawarma is authentic and delivery is very fast."</p>
+                <p class="mt-4 font-bold text-xs">— Bilal Ahmed</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="py-12 bg-zinc-950">
+    <h2 class="text-2xl heading-font text-orange-500">TIPU BURGER</h2>
+    <p class="text-zinc-500 text-xs mt-2">© 2026 Paragon City, Lahore. All Rights Reserved.</p>
+</footer>
+
+<div class="h-24"></div>
+
+<script>
+    let cartCount = 0;
+    function addToCart(item, price) {
+        cartCount++;
+        document.getElementById('cart-count').innerText = cartCount;
+    }
+    function toggleCart() {
+        alert("Items in cart: " + cartCount + ". Ready to Order?");
+    }
+</script>
+
+</body>
+</html>
